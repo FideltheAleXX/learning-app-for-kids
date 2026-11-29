@@ -8,7 +8,7 @@ import {
 import { FcStatistics } from 'react-icons/fc';
 import { SlUserFollow } from 'react-icons/sl';
 
-export default function PostCard({ writer }) {
+export default function PostCard({ author }) {
   return (
     <article className={styles.postCard}>
       <div className={styles.avatar}>
@@ -17,17 +17,19 @@ export default function PostCard({ writer }) {
       <div className={styles.post}>
         <div className={styles.top}>
           <div className={styles.leftUp}>
-            <div>{writer.name}</div>
-            <div className={styles.tag}>{writer.tag}</div>
+            <div>{author.author.name}</div>
+            <div className={styles.tag}>{author.author.tag}</div>
             <span>·</span>
-            <div className={styles.time}>{writer.time}</div>
+            <div className={styles.time}>
+              {new Date(author.createdAt).toLocaleString()}
+            </div>
           </div>
           <div>
             <SlUserFollow />
           </div>
         </div>
         <div className={styles.textOfCard}>
-          {writer.quote} (c) {writer.book}
+          {author.quote} (c) {author.book.title}
         </div>
         <div className={styles.bottom}>
           <div>

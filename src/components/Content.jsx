@@ -3,29 +3,30 @@ import axios from 'axios';
 import styles from './Content.module.css';
 import PostCard from './PostCard';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export default function Content() {
-  const [writers, setWriters] = useState([]);
+  const [authors, setAuthors] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchWriters = async () => {
+    const fetchAuthors = async () => {
       try {
         setIsLoading(true);
-        const response = await axios.get('/data/writers.json');
-        setWriters(response.data);
+        const response = await axios.get(API_URL);
+        setAuthors(response.data);
       } catch (err) {
-        setError('Ошибка загрузки данных');
+        setError('Loading error');
         console.error(err);
       } finally {
         setIsLoading(false);
       }
     };
-    fetchWriters();
+    fetchAuthors();
   }, []);
 
-  if (isLoading)
-    return <div className={styles.contentSection}>Загрузка ленты...</div>;
+  if (isLoading) return <div className={styles.contentSection}>Loading...</div>;
   if (error)
     return (
       <div className={styles.contentSection}>
@@ -38,8 +39,8 @@ export default function Content() {
         <button className={styles.contentHeaderBtn}>For you</button>
         <button className={styles.contentHeaderBtn}>Following</button>
       </div>
-      {writers.map((writer) => (
-        <PostCard key={writer.id} writer={writer} />
+      {authors.map((author) => (
+        <PostCard key={author.id} author={author} />
       ))}
     </section>
   );
