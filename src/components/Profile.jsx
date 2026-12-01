@@ -1,48 +1,67 @@
 import { FaUserAstronaut, FaCalendarAlt, FaArrowLeft } from 'react-icons/fa';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import styles from './Profile.module.css';
 import PostCard from './PostCard';
+import axios from 'axios';
 
-const mockAuthor = {
-  name: 'Dr. Seuss',
-  tag: '@dr_seuss',
-  bio: "was an American children's author, illustrator, animator, and cartoonist.",
-  joined: '02 March 1904',
-  followers: 1337,
-  quotesCount: 3,
-};
-
-const mockAuthorQuotes = [
-  {
-    id: 1,
-    name: 'Dr. Seuss',
-    book: 'The Cat in the Hat',
-    tag: '@dr_seuss',
-    time: '5h',
-    quote:
-      'The sun did not shine. It was too wet to play. So we sat in the house All that cold, cold, wet day.',
-  },
-  {
-    id: 2,
-    name: 'Dr. Seuss',
-    book: "Oh, the Places You'll Go!",
-    tag: '@dr_seuss',
-    time: '1d',
-    quote:
-      'You have brains in your head. You have feet in your shoes. You can steer yourself any direction you choose.',
-  },
-  {
-    id: 3,
-    name: 'Dr. Seuss',
-    book: 'Green Eggs and Ham',
-    tag: '@dr_seuss',
-    time: '3d',
-    quote: 'I do not like green eggs and ham. I do not like them, Sam-I-am.',
-  },
-];
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Profile() {
   const navigate = useNavigate();
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [author, setAuthor] = useState(null);
+  const [quotes, setQuotes] = useState([]);
+
+  const { tag } = useParams();
+
+  useEffect(() => {
+    if (!tag) return;
+
+    const loadProfile = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+
+        const authorResponse = await axios.get(`${API_URL}/author/tag/${tag}`);
+        const quotesResponse = await axios.get(`${API_URL}/quote`, {
+          params: { authorId: authorResponse.data.id, limit: 20, offset: 0 },
+        });
+
+        setAuthor(authorResponse.data);
+        setQuotes(quotesResponse.data);
+      } catch (error) {
+        console.error(error);
+        setError('Не удалось загрузить профиль');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadProfile();
+  }, [tag]);
+
+  if (isLoading) {
+    return <section className={styles.profileSection}>Loading...</section>;
+  }
+
+  if (error) {
+    return (
+      <section className={styles.profileSection}>
+        <div className="errorMessage">{error}</div>
+      </section>
+    );
+  }
+
+  if (!author) {
+    return (
+      <section className={styles.profileSection}>
+        Sorry, but author did not found.
+      </section>
+    );
+  }
 
   return (
     <section className={styles.profileSection}>
@@ -57,10 +76,8 @@ export default function Profile() {
           <FaArrowLeft size={16} />
         </button>
         <div>
-          <div className={styles.headerTitle}>{mockAuthor.name}</div>
-          <div className={styles.headerSubtitle}>
-            {mockAuthor.quotesCount} quotes
-          </div>
+          <div className={styles.headerTitle}>{author.name}</div>
+          <div className={styles.headerSubtitle}>{quotes.length} quotes</div>
         </div>
       </div>
 
@@ -81,20 +98,22 @@ export default function Profile() {
         {/* info */}
         <div className={styles.profileInfo}>
           <div className={styles.nameBlock}>
-            <span className={styles.name}>{mockAuthor.name}</span>
-            <span className={styles.tag}>{mockAuthor.tag}</span>
+            <span className={styles.name}>{author.name}</span>
+            <span className={styles.tag}>{author.tag}</span>
           </div>
 
-          <p className={styles.bio}>{mockAuthor.bio}</p>
+          <p className={styles.bio}>{author.bio}</p>
 
           <div className={styles.metaInfo}>
             <FaCalendarAlt size={14} />
-            <span>Birthday: {mockAuthor.joined}</span>
+            <span>
+              Birthday: {new Date(author.birthday).toLocaleDateString()}
+            </span>
           </div>
 
           <div className={styles.stats}>
             <div className={styles.statItem}>
-              <span className={styles.statNumber}>{mockAuthor.followers}</span>
+              <span className={styles.statNumber}>count of </span>
               followers
             </div>
           </div>
@@ -103,8 +122,8 @@ export default function Profile() {
 
       {/* quotes */}
       <div className={styles.quotesFeed}>
-        {mockAuthorQuotes.map((quote) => (
-          <PostCard key={quote.id} writer={quote} />
+        {quotes.map((quote) => (
+          <PostCard key={quote.id} author={quote} />
         ))}
       </div>
     </section>

@@ -6,7 +6,7 @@ export default function NotFoundPage() {
       <h1>404</h1>
       <h2>Page not found</h2>
       <p style={{ margin: '16px 0 24px' }}>
-        К сожалению, запрашиваемая страница не существует или была перемещена.
+        This is not the page you are looking for.
       </p>
       <Link to="/" style={{ textDecoration: 'underline' }}>
         Back to Main.

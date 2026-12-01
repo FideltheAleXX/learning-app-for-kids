@@ -19,7 +19,7 @@ function App() {
         <Route path="history" element={<HistoryPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="more" element={<MorePage />} />
-        <Route path="profile" element={<ProfilePage />} />
+        <Route path="profile/:tag" element={<ProfilePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </div>

@@ -5,7 +5,6 @@
   min-width: 0;
 }
 
-/* Верхняя панель (Header) */
 .headerBar {
   display: flex;
   align-items: center;
@@ -15,7 +14,6 @@
   border-radius: var(--br-main) var(--br-main) 0 0;
   border: 1px solid var(--shadow);
   border-bottom: none;
-  margin: 4px 4px 0 4px;
 }
 
 .backBtn {
@@ -45,21 +43,22 @@
   color: var(--shadow);
 }
 
-/* Карточка профиля */
 .profileCard {
   background-color: var(--bg-card);
   border: 1px solid var(--shadow);
   margin: 0 4px;
 }
 
-/* Баннер (Обложка) */
 .banner {
   height: 160px;
-  background: linear-gradient(135deg, var(--secondary-clr) 0%, var(--primary-clr) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--secondary-clr) 0%,
+    var(--primary-clr) 100%
+  );
   position: relative;
 }
 
-/* Блок под баннером (аватар + кнопка) */
 .profileHeader {
   display: flex;
   justify-content: space-between;
@@ -98,7 +97,6 @@
   opacity: 0.9;
 }
 
-/* Информация о пользователе */
 .profileInfo {
   padding: 0 16px 16px;
   display: flex;
@@ -151,7 +149,6 @@
   margin-right: 4px;
 }
 
-/* Вкладки (Навигация) */
 .tabs {
   display: flex;
   border-top: 1px solid var(--shadow);
@@ -193,7 +190,6 @@
   border-radius: 2px;
 }
 
-/* Лента цитат профиля */
 .quotesFeed {
   display: flex;
   flex-direction: column;

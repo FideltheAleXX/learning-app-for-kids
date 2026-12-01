@@ -14,7 +14,7 @@ export default function Content() {
     const fetchAuthors = async () => {
       try {
         setIsLoading(true);
-        const response = await axios.get(API_URL);
+        const response = await axios.get(`${API_URL}/quote`);
         setAuthors(response.data);
       } catch (err) {
         setError('Loading error');
